@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orellana · antes del Sí — Mycelium</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior fija -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Orellana · antes del Sí</span>
+      </div>
+      <span class="rotulo-pill" id="rotulo-top">Prototipo · datos de ejemplo</span>
+    </div>
+    <div class="topbar-right">
+      <div class="route-switch" role="group" aria-label="Recorrido activo">
+        <button type="button" class="route-btn active" id="btn-route-A" data-route="A">Recorrido A</button>
+        <button type="button" class="route-btn" id="btn-route-B" data-route="B">Recorrido B</button>
+      </div>
+      <span class="step-counter" id="step-counter">Paso 1 / 11</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Barra lateral fija (desktop) -->
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="workspace-badge">
+        <div class="workspace-name">Andina Alimentos</div>
+        <div class="workspace-sub">Cerebro empresarial · Laura Gómez</div>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Mycelium</div>
+        <ul class="nav-list" id="sidebar-nav">
+          <li>
+            <button type="button" class="nav-item" data-nav="V0">
+              <span class="nav-item-left"><span>Inicio</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="V4a">
+              <span class="nav-item-left"><span>Bandeja</span></span>
+              <span class="nav-badge" id="nav-badge-bandeja">2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="V1">
+              <span class="nav-item-left"><span>Pregúntale</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="V2">
+              <span class="nav-item-left"><span>Cerebro</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="V8-ias">
+              <span class="nav-item-left"><span>Conexiones</span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-nav="V8-permisos">
+              <span class="nav-item-left"><span>Seguridad</span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Tu equipo</div>
+        <ul class="nav-list" id="team-list">
+          <li>
+            <button type="button" class="nav-item team-orellana" data-nav="V4b">
+              <span class="nav-item-left">
+                <img class="team-avatar" src="assets/orellana/orellana-tranquila.png" alt="" width="28" height="28" />
+                <span class="team-text"><span class="team-name">Orellana</span><span class="team-role">Verificación</span></span>
+              </span>
+              <span class="nav-badge" id="nav-badge-orellana">1 retenido</span>
+            </button>
+          </li>
+          <li>
+            <div class="nav-item team-static" aria-disabled="true">
+              <span class="nav-item-left">
+                <span class="team-avatar team-initial" aria-hidden="true">R</span>
+                <span class="team-text"><span class="team-name">Reishi</span><span class="team-role">Finanzas</span></span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <div class="nav-item team-static" aria-disabled="true">
+              <span class="nav-item-left">
+                <span class="team-avatar team-initial" aria-hidden="true">T</span>
+                <span class="team-text"><span class="team-name">Truffle</span><span class="team-role">Ventas</span></span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <div class="nav-item team-static" aria-disabled="true">
+              <span class="nav-item-left">
+                <span class="team-avatar team-initial" aria-hidden="true">M</span>
+                <span class="team-text"><span class="team-name">Muscaria</span><span class="team-role">Legal</span></span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Pantallas del recorrido</div>
+        <div class="screen-map" id="screen-map"></div>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content" id="main-content" role="main">
+      <div class="view-container" id="view-root"></div>
+    </main>
+  </div>
+
+  <!-- Botón fijo «Siguiente paso» -->
+  <button type="button" class="next-step-fab" id="btn-next-step">
+    <span id="next-step-label">Siguiente paso</span>
+    <span class="next-step-hint" id="next-step-hint"></span>
+    <span aria-hidden="true">→</span>
+  </button>
+
+  <!-- Barra inferior (móvil) -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button type="button" class="mobile-nav-btn" data-nav="V0">Inicio</button>
+    <button type="button" class="mobile-nav-btn" data-nav="V4a">Bandeja</button>
+    <button type="button" class="mobile-nav-btn" data-nav="V1">Arranque</button>
+    <button type="button" class="mobile-nav-btn" data-nav="V4b">Casos</button>
+    <button type="button" class="mobile-nav-btn" data-nav="V8-ias">IAs</button>
+  </nav>
+
+  <!-- Modal «De dónde salió» -->
+  <div class="modal-backdrop" id="evidence-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="view-kicker" id="modal-kicker">De dónde salió · datos de ejemplo</div>
+          <h3 class="card-title" id="modal-title" style="margin:0;">Evidencia</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-close">Cerrar</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

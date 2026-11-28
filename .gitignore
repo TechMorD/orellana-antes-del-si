@@ -1,0 +1,15 @@
+# Sistema y editores
+.DS_Store
+Thumbs.db
+
+# Secretos
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Dependencias
+node_modules/
+__pycache__/
+.venv/

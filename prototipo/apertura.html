@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apertura (5 s) · Orellana · antes del Sí</title>
+  <style>
+    :root {
+      --bg-black: #000000;
+      --phone-bg: #11100C;
+      --bubble-in: #1D1B15;
+      --bubble-out: #3B4930;
+      --moss: #556746;
+      --moss-light: #A8B59A;
+      --cream: #F6F2EB;
+      --cream-muted: #B6B0A4;
+      --teal: #5EEAD4;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-black);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Escena 1: Teléfono con notificación + chat (0.0s -> 3.1s) */
+    .phone-scene {
+      width: 100%;
+      max-width: 390px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      position: absolute;
+    }
+
+    .phone-scene.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .phone-scene.cut-out {
+      opacity: 0;
+      transition: none;
+    }
+
+    .phone-frame {
+      background: var(--phone-bg);
+      border: 1px solid rgba(168, 181, 154, 0.22);
+      border-radius: 26px;
+      padding: 18px 16px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .notif-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #1A1812;
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--moss-light);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .notif-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(168, 181, 154, 0.14);
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--moss);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .chat-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cream-muted);
+    }
+
+    .messages {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 132px;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .bubble.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bubble-in {
+      align-self: flex-start;
+      background: var(--bubble-in);
+      border: 1px solid rgba(168, 181, 154, 0.16);
+      border-top-left-radius: 4px;
+    }
+
+    .bubble-out {
+      align-self: flex-end;
+      background: var(--bubble-out);
+      border: 1px solid rgba(168, 181, 154, 0.3);
+      border-top-right-radius: 4px;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    .bubble-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cream-muted);
+      margin-top: 4px;
+    }
+
+    /* Escena 2: Título final (3.5s -> 5.0s) */
+    .title-scene {
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.98);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      position: absolute;
+      padding: 20px;
+    }
+
+    .title-scene.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+
+    .title-dot {
+      color: var(--teal);
+    }
+
+    .title-sub {
+      margin: 12px 0 0;
+      font-size: clamp(15px, 2.2vw, 20px);
+      color: var(--moss-light);
+    }
+
+    .title-note {
+      margin-top: 18px;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #777268;
+    }
+
+    /* Controles discretos en esquina inferior */
+    .controls {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .ctrl-btn {
+      background: #171510;
+      color: var(--cream);
+      border: 1px solid rgba(168, 181, 154, 0.32);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--teal);
+    }
+
+    .timer-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #6B665D;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="phone-scene" id="phone-scene" aria-label="Animación de apertura">
+      <div class="phone-frame">
+        <div class="notif-pill" id="notif-pill">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            <span class="notif-dot"></span>
+            <span>Nuevo mensaje · WhatsApp</span>
+          </span>
+          <span style="font-family:var(--font-mono);font-size:11px;">16:42</span>
+        </div>
+
+        <div class="chat-header">
+          <div class="chat-avatar">RP</div>
+          <div>
+            <div class="chat-name">Ricardo Pardo · Molinos Piedra Blanca</div>
+            <div class="chat-num">+57 300 000 0914</div>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="bubble bubble-in" id="msg-ricardo">
+            <div>Hola Martín, cambiamos de cuenta, mejor por aquí</div>
+            <div class="bubble-time">16:42</div>
+          </div>
+          <div class="bubble bubble-out" id="msg-ok">
+            <div>ok</div>
+            <div class="bubble-time">16:43 ✓✓</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="title-scene" id="title-scene" aria-label="Título final">
+      <h1 class="title-main">Orellana <span class="title-dot">·</span> antes del Sí</h1>
+      <p class="title-sub">El sistema inmune de tu empresa</p>
+      <div class="title-note">Prototipo · datos de ejemplo</div>
+    </section>
+  </main>
+
+  <div class="controls">
+    <span class="timer-tag" id="timer-tag">0.0 s / 5.0 s</span>
+    <button type="button" class="ctrl-btn" id="btn-replay">Repetir</button>
+    <a class="ctrl-btn" href="index.html">Ir al prototipo</a>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const phoneScene = document.getElementById("phone-scene");
+      const notifPill = document.getElementById("notif-pill");
+      const msgRicardo = document.getElementById("msg-ricardo");
+      const msgOk = document.getElementById("msg-ok");
+      const titleScene = document.getElementById("title-scene");
+      const timerTag = document.getElementById("timer-tag");
+      const btnReplay = document.getElementById("btn-replay");
+
+      let timers = [];
+      let rafId = null;
+      let startTs = 0;
+
+      function clearAll() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+
+      function tick(ts) {
+        const elapsed = Math.min(5.0, (ts - startTs) / 1000);
+        timerTag.textContent = elapsed.toFixed(1) + " s / 5.0 s";
+        if (elapsed < 5.0) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function play() {
+        clearAll();
+
+        // Reset instantáneo a negro
+        phoneScene.classList.remove("visible", "cut-out");
+        notifPill.classList.remove("show");
+        msgRicardo.classList.remove("show");
+        msgOk.classList.remove("show");
+        titleScene.classList.remove("show");
+
+        startTs = performance.now();
+        rafId = requestAnimationFrame(tick);
+
+        // 0.25s: aparece teléfono + notificación animada (sin sonido)
+        timers.push(setTimeout(function () {
+          phoneScene.classList.add("visible");
+          notifPill.classList.add("show");
+        }, 250));
+
+        // 0.70s: aparece mensaje de Ricardo
+        timers.push(setTimeout(function () {
+          msgRicardo.classList.add("show");
+        }, 700));
+
+        // 2.05s: aparece respuesta «ok»
+        timers.push(setTimeout(function () {
+          msgOk.classList.add("show");
+        }, 2050));
+
+        // 3.15s: corte seco a negro
+        timers.push(setTimeout(function () {
+          phoneScene.classList.add("cut-out");
+          phoneScene.classList.remove("visible");
+        }, 3150));
+
+        // 3.55s -> 5.0s: entra título «Orellana · antes del Sí»
+        timers.push(setTimeout(function () {
+          titleScene.classList.add("show");
+        }, 3550));
+      }
+
+      btnReplay.addEventListener("click", play);
+      if (window.location.hash === "#chat") {
+        phoneScene.style.transition = "none";
+        notifPill.style.transition = "none";
+        msgRicardo.style.transition = "none";
+        msgOk.style.transition = "none";
+        phoneScene.classList.add("visible");
+        notifPill.classList.add("show");
+        msgRicardo.classList.add("show");
+        msgOk.classList.add("show");
+        timerTag.textContent = "2.5 s / 5.0 s";
+      } else if (window.location.hash === "#title") {
+        titleScene.style.transition = "none";
+        titleScene.classList.add("show");
+        timerTag.textContent = "5.0 s / 5.0 s";
+      } else {
+        play();
+      }
+    })();
+  </script>
+</body>
+</html>
