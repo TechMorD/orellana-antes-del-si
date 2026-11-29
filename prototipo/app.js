@@ -359,7 +359,7 @@
         "</div>" +
         '<div class="hero-stats">' +
           '<div><div class="hero-stat-label">Empresa de ejemplo</div><div class="hero-stat-val">Andina Alimentos · 28 personas</div></div>' +
-          '<div><div class="hero-stat-label">Área</div><div class="hero-stat-val">Finanzas · junto a Reishi y Amanita</div></div>' +
+          '<div><div class="hero-stat-label">Área</div><div class="hero-stat-val">Fraude · transversal, como Amanita</div></div>' +
           '<div><div class="hero-stat-label">Principio</div><div class="hero-stat-val">Orellana comprueba · Laura decide</div></div>' +
         "</div>" +
       "</section>"

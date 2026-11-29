@@ -4,7 +4,7 @@
 
 ## Qué es
 
-**Orellana · antes del Sí** («El sistema inmune de tu empresa») es un prototipo de un nuevo agente («honguito») para el área de **Finanzas** dentro de **Mycelium**, diseñado para pymes de 1 a 50 personas que aprueban pagos y despachos por WhatsApp y correo sin equipo de sistemas.
+**Orellana · antes del Sí** («El sistema inmune de tu empresa») es un prototipo de un nuevo agente («honguito») para el área de **Fraude**, transversal a todas las demás, dentro de **Mycelium**, diseñado para pymes de 1 a 50 personas que aprueban pagos y despachos por WhatsApp y correo sin equipo de sistemas.
 
 En muchas empresas pequeñas y medianas, el desvío de dinero no ocurre por fallas en el banco, sino por mensajes cotidianos que piden cambiar la cuenta de un proveedor, liberar un despacho con un pantallazo o ejecutar una transferencia urgente a nombre de la fundadora. Orellana cruza cada solicitud de pago o despacho contra la memoria de la empresa (contratos, facturas históricas, extracto bancario y reglas aprobadas), retiene lo que no cuadra antes de que salga el dinero y presenta un expediente verificable para que la persona decida.
 
@@ -12,8 +12,8 @@ En muchas empresas pequeñas y medianas, el desvío de dinero no ocurre por fall
 
 **Reto Mycelium · No code — «Comienza con tu segundo cerebro» (Hackathon 30X).**
 
-- **Área elegida:** **Finanzas**, junto a **Reishi** (preparación de lotes) y **Amanita** (permisos y registro de actividad).
-- **Por qué Finanzas:** es el área donde la información dispersa entre Gmail, Drive, WhatsApp y extractos bancarios genera el mayor impacto directo en caja. Una pyme puede tener sus contratos en Drive y sus facturas en Gmail, pero si esa memoria no se consulta antes de aprobar un pago, un solo mensaje con urgencia puede desviar el pago más grande del mes.
+- **Área elegida:** **Fraude**, un área transversal como **Amanita** (permisos y registro de actividad): trabaja con cualquier otra, por ejemplo Finanzas con **Reishi** (preparación de lotes), Ventas o Legal, y es la que levanta la alerta.
+- **Por qué Fraude:** el fraude llega por cualquier canal y a cualquier área, y la única forma de verlo es cruzar la información dispersa entre Gmail, Drive, WhatsApp y extractos bancarios. Orellana usa la memoria de Mycelium, analiza los datos hasta el detalle y avisa al propietario antes del sí; el caso que lo muestra pasa en Finanzas, donde el impacto en caja es directo. Una pyme puede tener sus contratos en Drive y sus facturas en Gmail, pero si esa memoria no se consulta antes de aprobar un pago, un solo mensaje con urgencia puede desviar el pago más grande del mes.
 - **Qué aporta sobre el segundo cerebro de Mycelium:** resuelve el arranque Día 0 → Día 1 sin depender de TI (entrevista en 5 preguntas, conexión directa de 4 fuentes y mapa de exposición el primer día) y cierra el punto crítico antes del «sí» humano en la Bandeja.
 
 ## Recorrido de una persona
@@ -140,3 +140,7 @@ Todas las fuentes siguientes fueron consultadas el **2026-11-27**:
 ## Licencia y uso
 
 © 2026 TechMorD. Todos los derechos reservados. Este repositorio es visible para la evaluación del Hackathon 30X bajo la licencia de evaluación del archivo [`LICENSE`](LICENSE): no se concede licencia de uso, copia, modificación ni redistribución, ni para entrenar modelos de IA. Los datos, empresas, personas, bancos y montos son ficticios. El kit de marca de Mycelium se usó con la autorización del hackathon; este proyecto no está afiliado a Mycelium.
+
+**Huella de material privado de diseño** (catálogo de patrones, versión 1, no publicado), SHA-256, calculada el 28 de noviembre de 2026:
+
+`618fb0c461c680147709ae898e4397d2a634357a9f96eb7f90fc6ceebf78d4e4`
