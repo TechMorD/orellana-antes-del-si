@@ -86,12 +86,12 @@ flowchart LR
         F4["Extracto bancario (CSV)"]
     end
 
-    MEM[("Memoria de Andina\n(hechos, historial y reglas R1-R4)")]
-    ORE["Orellana\n(cruza señales y arma expediente\nantes de aprobar)"]
-    BAN["Bandeja de Mycelium\n(Retenido · espera tu sí)"]
-    LAU{{"Laura decide\n(confirma por llamada / aprueba / detiene)"}}
-    AMA["Amanita\n(permisos por rol/IA y registro de auditoría)"]
-    IAS["Cualquier IA\n(Claude · ChatGPT · Gemini)"]
+    MEM[("Memoria de Andina<br/>(hechos, historial y reglas R1-R4)")]
+    ORE["Orellana<br/>(cruza señales y arma expediente<br/>antes de aprobar)"]
+    BAN["Bandeja de Mycelium<br/>(Retenido · espera tu sí)"]
+    LAU{{"Laura decide<br/>(confirma por llamada / aprueba / detiene)"}}
+    AMA["Amanita<br/>(permisos por rol/IA y registro de auditoría)"]
+    IAS["Cualquier IA<br/>(Claude · ChatGPT · Gemini)"]
 
     F1 --> MEM
     F2 --> MEM
